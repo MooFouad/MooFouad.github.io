@@ -43,7 +43,7 @@ export const Header = () => {
   return (
     <header className="flex justify-center items-center fixed top-3 w-full z-10">
       <a href="#projects" className="skip-link">Skip to content</a>
-      <nav aria-label="Main" className="flex gap-1 border border-white/15 rounded-full bg-gray-950/60 backdrop-blur-md shadow-lg shadow-black/20">
+      <nav aria-label="Main" className="flex gap-0 md:gap-1 border border-white/15 rounded-full bg-gray-950/60 backdrop-blur-md shadow-lg shadow-black/20">
         {navItems.map((item) => (
           <a
             key={item.id}
