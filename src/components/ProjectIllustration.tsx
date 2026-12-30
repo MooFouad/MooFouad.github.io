@@ -233,7 +233,7 @@ export const ProjectIllustration = ({ kind }: { kind: IllustrationKind }) => {
         viewBox="0 0 560 344"
         role="img"
         aria-label={`Illustrative preview: ${alt}`}
-        className="w-full h-auto rounded-xl border border-white/10 shadow-2xl shadow-black/40 lg:rounded-r-none lg:border-r-0 font-sans"
+        className="w-full h-auto rounded-xl border border-white/10 shadow-2xl shadow-black/40 font-sans"
       >
         <rect width="560" height="344" fill={bg} />
         <rect width="560" height="30" fill={panel} />

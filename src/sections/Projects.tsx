@@ -120,9 +120,9 @@ export const ProjectsSection = () => {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.3, ease: "easeOut" }}
             >
-              <Card className="px-6 py-8 md:px-10 md:py-12 lg:pl-16 lg:pr-0 lg:py-14">
+              <Card className="px-6 py-8 md:px-10 md:py-12 lg:px-16 lg:py-14">
                 <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12 lg:items-center">
-                  <div className="relative lg:pr-0">
+                  <div className="relative">
                     <div className="font-bold uppercase tracking-widest bg-gradient-to-r from-emerald-300 to-sky-400 text-transparent bg-clip-text text-sm">
                       <span>{project.label}</span>
                     </div>
@@ -140,13 +140,13 @@ export const ProjectsSection = () => {
                     {project.image && <Image
                       src={project.image}
                       alt="Daftaar home page in Arabic, with a sample sales and collections dashboard"
-                      className="w-full h-auto rounded-xl border border-white/10 shadow-2xl shadow-black/40 pointer-events-none lg:rounded-r-none lg:border-r-0"
+                      className="w-full h-auto rounded-xl border border-white/10 shadow-2xl shadow-black/40 pointer-events-none"
                     />}
                     {project.illustration && <ProjectIllustration kind={project.illustration} />}
                   </div>
                 </div>
 
-                <div className="lg:pr-16">
+                <div>
                   <hr className="border-t-2 border-white/10 mt-8 md:mt-10" />
                   <ul className="mt-6 grid gap-4 md:grid-cols-2 md:gap-x-10">
                     {project.results.map((result) => (
