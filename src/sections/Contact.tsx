@@ -1,6 +1,6 @@
 import ArrowUpRightIcon from "@/assets/icons/arrow-up-right.svg"
 import grinImage from "@/assets/images/grain.jpg"
-import Image from "next/image";
+import { CV_PATH } from "@/lib/site";
 import { HiOutlineMail, HiOutlinePhone, HiOutlineLocationMarker } from "react-icons/hi";
 
 export const ContactSection = () => {
@@ -12,10 +12,9 @@ export const ContactSection = () => {
         ></div>
         <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-center">
           <div className="">
-            <h2 className="font-serif text-2xl md:text-3xl">Let's Build Something Exceptional Together</h2>
+            <h2 className="font-serif text-2xl md:text-3xl">Get in touch</h2>
             <p className="mt-2 text-sm md:text-base">
-              Ready to transform your vision into reality? Whether you're looking to build a new application,
-              optimize an existing platform, or need expert consultation, I'm here to help deliver outstanding results.
+              I am open to software engineering roles in Riyadh. Email, call or message me on WhatsApp.
             </p>
             <div className="mt-4 space-y-2">
               <a
@@ -39,10 +38,13 @@ export const ContactSection = () => {
               </p>
             </div>
           </div>
-          <div className="">
-            <a href="https://wa.me/966505232544" target="_blank" rel="noopener noreferrer" className="text-white bg-gray-900 inline-flex h-12 px-6 items-center rounded-xl gap-2 w-max border border-gray-950 hover:bg-gray-800 transition-colors whitespace-nowrap">
-              <span className="font-semibold">Get In Touch</span>
+          <div className="flex flex-col gap-3 md:ml-auto">
+            <a href="https://wa.me/966505232544" target="_blank" rel="noopener noreferrer" className="text-white bg-gray-900 inline-flex h-12 px-6 items-center justify-center rounded-xl gap-2 border border-gray-950 hover:bg-gray-800 transition-colors whitespace-nowrap">
+              <span className="font-semibold">WhatsApp</span>
               <ArrowUpRightIcon className="size-4" />
+            </a>
+            <a href={CV_PATH} download="Mohamed_Fouad_CV.pdf" className="inline-flex h-12 px-6 items-center justify-center rounded-xl border border-gray-900/40 font-semibold hover:bg-gray-900/10 transition-colors whitespace-nowrap relative z-10">
+              Download CV
             </a>
           </div>
         </div>

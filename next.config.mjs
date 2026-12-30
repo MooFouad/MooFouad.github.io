@@ -1,5 +1,14 @@
+// GitHub Pages serves static files only; Vercel keeps its normal build.
+const isGithubPages = process.env.GITHUB_PAGES === "true";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || undefined;
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(isGithubPages && {
+    output: "export",
+    basePath,
+    images: { unoptimized: true },
+  }),
   webpack(config) {
     // Grab the existing rule that handles SVG imports
     const fileLoaderRule = config.module.rules.find((rule) =>

@@ -1,39 +1,40 @@
 import type { Metadata } from "next";
 import { Inter, Calistoga } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 import {twMerge} from "tailwind-merge"
 
 const inter = Inter({subsets:['latin'], variable: '--font-sans'})
 const calistoga = Calistoga({subsets:['latin'], variable: '--font-serif', weight : ['400'],})
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://moofouad.github.io/portfolio"),
-  title: "Mohamed Fouad | Software Engineer | React, Next.js, TypeScript, Node.js",
-  description: "Software Engineer based in Riyadh, Saudi Arabia with 2+ years of experience building production web applications across the full stack. Builds enterprise internal systems at GTS and runs Daftaar, a commercial SaaS product.",
-  keywords: ["Mohamed Fouad", "Software Engineer", "Software Engineer Riyadh", "Full Stack Developer", "React.js Developer", "Next.js Developer", "Node.js Developer", "TypeScript Developer", "PostgreSQL", "Web Developer Saudi Arabia", "Software Engineer Saudi Arabia", "SaaS Developer", "Daftaar"],
+  metadataBase: new URL(SITE_URL),
+  title: "Mohamed Fouad | Full-Stack Software Engineer",
+  description: "Full-Stack Software Engineer in Riyadh building production-ready web applications, from database design to deployment. Founder of Daftaar, an Arabic-first SaaS platform serving 30+ paying merchants.",
+  alternates: { canonical: "/" },
   authors: [{ name: "Mohamed Fouad", url: "https://github.com/MooFouad" }],
   creator: "Mohamed Fouad",
   publisher: "Mohamed Fouad",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://moofouad.github.io/portfolio",
-    siteName: "Mohamed Fouad - Software Engineer Portfolio",
-    title: "Mohamed Fouad | Software Engineer",
-    description: "Software Engineer in Riyadh building production web applications across the full stack — enterprise internal systems at GTS and Daftaar, a commercial SaaS product.",
+    url: SITE_URL,
+    siteName: "Mohamed Fouad - Full-Stack Software Engineer",
+    title: "Mohamed Fouad | Full-Stack Software Engineer",
+    description: "Full-Stack Software Engineer in Riyadh building production-ready web applications, from database design to deployment. Founder of Daftaar, an Arabic-first SaaS platform serving 30+ paying merchants.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Mohamed Fouad - Software Engineer Portfolio",
+        alt: "Mohamed Fouad - Full-Stack Software Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohamed Fouad | Software Engineer",
-    description: "Software Engineer in Riyadh building production web applications with React, Next.js, TypeScript, and Node.js.",
+    title: "Mohamed Fouad | Full-Stack Software Engineer",
+    description: "Full-Stack Software Engineer in Riyadh building production-ready web applications, from database design to deployment. Founder of Daftaar, an Arabic-first SaaS platform serving 30+ paying merchants.",
     creator: "@Mo_fouad0",
     images: ["/og-image.png"],
   },
@@ -59,7 +60,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Mohamed Fouad",
-    jobTitle: "Software Engineer",
+    jobTitle: "Full-Stack Software Engineer",
     worksFor: {
       "@type": "Organization",
       name: "GTS"
@@ -71,7 +72,7 @@ export default function RootLayout({
     },
     email: "mofouad001@gmail.com",
     telephone: "+966505232544",
-    url: "https://moofouad.github.io/portfolio",
+    url: SITE_URL,
     sameAs: [
       "https://www.linkedin.com/in/mohamed-fouad001",
       "https://github.com/MooFouad",
@@ -79,23 +80,17 @@ export default function RootLayout({
     ],
     alumniOf: {
       "@type": "EducationalOrganization",
-      name: "Menofia University"
+      name: "Menoufia University"
     },
     knowsAbout: [
-      "React.js",
-      "Next.js",
       "TypeScript",
-      "JavaScript",
       "Node.js",
-      "Express.js",
+      "Next.js",
+      "React",
+      "NestJS",
       "PostgreSQL",
-      "MongoDB",
-      "SQL Server",
-      "REST API Design",
-      "Docker",
-      "Full Stack Development",
-      "SaaS Development",
-      "Web Performance"
+      "REST APIs",
+      "Docker"
     ]
   };
 

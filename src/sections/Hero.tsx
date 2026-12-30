@@ -6,6 +6,7 @@ import StarIcon from '@/assets/icons/star.svg'
 import SparkleIcon from '@/assets/icons/sparkle.svg'
 import { HeroOrbit } from '@/components/HeroOrbit';
 import Link from 'next/link';
+import { CV_PATH } from '@/lib/site';
 
 export const HeroSection = () => {
   return (
@@ -65,32 +66,29 @@ export const HeroSection = () => {
         {/* heading */}
         <div className="max-w-xl mx-auto">
           <h1 className='font-serif text-3xl md:text-5xl text-center mt-8 tracking-wide'>Mohamed Fouad</h1>
-          <h2 className='font-serif text-xl md:text-2xl text-center mt-4 text-emerald-300'>Software Engineer | React &middot; Next.js &middot; TypeScript &middot; Node.js</h2>
+          <h2 className='font-serif text-xl md:text-2xl text-center mt-4 text-emerald-300'>Full-Stack Software Engineer</h2>
           <p className='mt-4 text-center text-white/60 md:text-lg'>
-            Software Engineer based in Riyadh with 2+ years of experience building and delivering production web
-            applications across the full stack. I work directly with business departments to replace manual workflows
-            with software they use daily, and I build and operate a commercial SaaS product of my own.
+            I build production-ready web applications, from database design to deployment, and turn business
+            requirements into reliable software that streamlines daily operations. I am the founder of Daftaar, an
+            Arabic-first SaaS platform serving 30+ paying merchants who sell for cash and on installments.
+          </p>
+          <p className='mt-4 text-center text-white/60 text-sm'>
+            TypeScript &middot; Node.js &middot; Next.js &middot; React &middot; PostgreSQL
           </p>
         </div>
         {/*---------- heading ---------------*/}
         {/* btn container */}
         <div className="flex flex-col md:flex-row justify-center items-center mt-8 gap-4 max-w-sm mx-auto md:max-w-none">
           <a
-            href="/Mohamed_Fouad_CV.pdf?v=2026-09b"
-            download
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Download CV as PDF"
-            className='hover:cursor-pointer z-50 inline-flex w-full md:w-auto justify-center items-center gap-2 border border-white/15 px-6 h-12 rounded-xl font-semibold hover:bg-white/5 transition-colors'
+            href={CV_PATH}
+            download="Mohamed_Fouad_CV.pdf"
+            className='z-50 inline-flex w-full md:w-auto justify-center items-center gap-2 border border-white bg-white text-gray-900 px-6 h-12 rounded-xl font-semibold hover:bg-white/90 transition-colors'
           >
             <ArrowDown className="size-4" />
             <span>Download CV</span>
           </a>
-          <Link href="https://www.linkedin.com/in/mohamed-fouad001" target='_blank' rel='noopener noreferrer' className='hover:cursor-pointer z-50 w-full md:w-auto'>
-            <button aria-label="Connect on LinkedIn" className='inline-flex w-full md:w-auto justify-center items-center gap-2 border border-white bg-white text-gray-900 px-6 h-12 rounded-xl hover:bg-white/90 transition-colors'>
-              <span>👋</span>
-              <span className='font-semibold'>Let's Connect</span>
-            </button>
+          <Link href="https://www.linkedin.com/in/mohamed-fouad001" target='_blank' rel='noopener noreferrer' className='z-50 inline-flex w-full md:w-auto justify-center items-center border border-white/15 px-6 h-12 rounded-xl font-semibold hover:bg-white/5 transition-colors'>
+            LinkedIn
           </Link>
         </div>
         {/*---------- btn container ----------*/}

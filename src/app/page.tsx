@@ -5,7 +5,7 @@ import { Footer } from "@/sections/Footer";
 import { Header } from "@/sections/Header";
 import { HeroSection } from "@/sections/Hero";
 import { ProjectsSection } from "@/sections/Projects";
-import { TestimonialsSection } from "@/sections/Testimonials";
+import { EarlierWorkSection } from "@/sections/EarlierWork";
 
 export default function Home() {
   return (
@@ -14,8 +14,8 @@ export default function Home() {
       <HeroSection />
       <ProjectsSection />
       <ExperienceSection />
-      <TestimonialsSection />
       <AboutSection />
+      <EarlierWorkSection />
       <ContactSection />
       <Footer />
     </div>

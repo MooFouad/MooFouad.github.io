@@ -1,165 +1,103 @@
 "use client";
 import { motion } from "framer-motion";
-import daftaarImage from "@/assets/images/daftaarImage.png";
-import intranetImage from "@/assets/images/intranetPreview.png";
-import trackingImage from "@/assets/images/trackingPreview.png";
-import flsImage from "@/assets/images/flsPreview.png";
-import aiAssistantImage from "@/assets/images/aiAssistantPreview.png";
-import gtsImage from "@/assets/images/gts.png";
-import shopperEcommerceImage from "@/assets/images/shopperEcommerceImage.png";
-import adminDashboardImage from "@/assets/images/adminDashboardImage.png";
-import cryptoTrackerImage from "@/assets/images/cryptoTrackerImage.png";
-import disneyCloneImage from "@/assets/images/disneyCloneImage.png";
-import youtubeCloneImage from "@/assets/images/youtubeCloneImage.png";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
+import daftaarImage from "@/assets/images/daftaar.webp";
 import CheckCircleIcon from "@/assets/icons/check-circle.svg";
 import ArrowUpRightIcon from "@/assets/icons/arrow-up-right.svg";
 import SectionHeader from "@/components/SectionHeader";
 import Card from "@/components/Card";
+import { ProjectIllustration, type IllustrationKind } from "@/components/ProjectIllustration";
 
-const portfolioProjects = [
+type Project = {
+  label: string;
+  title: string;
+  description: string;
+  stack: string[];
+  results: string[];
+  link?: string;
+  image?: StaticImageData;
+  illustration?: IllustrationKind;
+};
+
+const portfolioProjects: Project[] = [
   {
-    company: "Own SaaS Product",
-    title: "Daftaar — Sales & Installments",
+    label: "Founder & Developer",
+    title: "Daftaar – Sales & Installments SaaS",
     description:
-      "An Arabic-first SaaS for door-to-door cash and installment sales. Customers, inventory, sales representatives, installment schedules, payments, and collections in one system — built, deployed, and operated by me as a live commercial product.",
+      "Helps installment merchants track what each customer owes, what was collected and the stock each sales rep holds. 30+ paying merchants use it.",
+    stack: ["TypeScript", "Next.js", "NestJS", "Prisma", "PostgreSQL", "Docker", "GitHub Actions"],
     link: "https://www.daftaar.app",
     image: daftaarImage,
     results: [
-      { title: "Live commercial product serving small businesses" },
-      { title: "Installment schedules generated automatically with payment and collection tracking" },
-      { title: "Arabic-first interface designed for daily field use by sales reps" },
-      { title: "Full ownership: product, development, deployment, and support" },
+      "A payment sent twice over a weak connection is still recorded only once.",
+      "One return updates the refund, remaining installments, stock and profit together, with no manual recalculation.",
+      "Each merchant’s data is isolated at the database level, so no merchant can see another’s records.",
+      "Every release is tested automatically and rolls back if it fails, and backups are tested weekly to confirm they restore.",
     ],
   },
   {
-    company: "Enterprise System",
-    title: "Enterprise Intranet Platform",
+    label: "Construction",
+    title: "Construction Progress Tracking (BIM)",
     description:
-      "The internal platform used by staff across the organisation. I worked on the employee requests workflow, an OTP verification step for sensitive actions, and integrations with Saudi government services.",
-    image: intranetImage,
+      "Shows construction progress on the building’s 3D model, so managers see what is done or late on each floor and zone.",
+    stack: ["TypeScript", "Next.js", "NestJS", "Prisma", "PostgreSQL", "Three.js"],
+    illustration: "building",
     results: [
-      { title: "Employee requests move through submission, routing, and approval without paper" },
-      { title: "OTP verification step protects sensitive actions" },
-      { title: "Integrated with the Saudi TAMM and GOSI services to pull records in directly" },
-      { title: "Removed routine follow-up from managers and HR" },
+      "Opens Revit models (IFC) of up to 70 MB directly in the browser, without heavy load on the server.",
+      "Site teams mark the exact work area on a 3D view of the zone, so everyone sees the same location.",
+      "Compares actual with planned progress and shows which projects are on track, at risk or behind.",
+      "Daily site reports update progress and remaining material quantities together.",
     ],
   },
   {
-    company: "Enterprise System",
-    title: "Project Progress Tracking",
+    label: "Microservices Platform · Contributor",
+    title: "Employee Services Intranet",
     description:
-      "A site-progress platform for electro-mechanical construction projects. The consultant's Revit/IFC model is imported to generate the project structure and zone geometry automatically.",
-    image: trackingImage,
+      "Lets 800+ employees request leave, medical insurance and other services online, and follow each request to final approval.",
+    stack: ["C#", ".NET", "Blazor", "EF Core", "SQL Server", "RabbitMQ"],
+    illustration: "approval",
     results: [
-      { title: "Buildings, levels, and zones generated automatically from the BIM model" },
-      { title: "Foremen report progress from a phone on site; managers approve the work" },
-      { title: "Completion per building tracked live instead of estimated in meetings" },
-      { title: "Replaced WhatsApp reporting, with every update kept as an audit trail" },
+      "Each request follows its own approval route of up to four levels, set by HR.",
+      "Employees log in with their ID number and a one-time code sent by SMS, or by email if the SMS fails.",
+      "Excel employee imports catch duplicates and conflicts, keep salary history and log every row.",
     ],
   },
   {
-    company: "Enterprise System",
-    title: "Fire & Life Safety Pricing",
+    label: "Sales",
+    title: "Sales Pricing & Quotation System",
     description:
-      "A self-service pricing platform for technical departments. Each department maintains its own product catalogue, builds quotations from it, and applies percentage rates on top of material cost.",
-    image: flsImage,
+      "Lets the sales department price products and issue branded Arabic and English PDF quotations from one system.",
+    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+    illustration: "quotation",
     results: [
-      { title: "Each department owns its product catalogue with full item details" },
-      { title: "Installation, fitting, and accessory rates applied on top of material cost" },
-      { title: "Quotations issued as branded PDFs with VAT applied automatically" },
-      { title: "Replaced the Excel workbooks each department kept separately" },
+      "Past quotations keep their original prices when product prices or rates change.",
+      "Unit prices are calculated from cost, supply, installation and fitting rates, then discount and VAT.",
+      "Shared Arabic and English templates keep every quotation in one consistent format.",
     ],
   },
   {
-    company: "Enterprise System",
-    title: "Internal AI Assistant",
-    description:
-      "A chatbot connected to company databases that answers employees on policies, leave balances, and increment rules, with an email-to-form workflow that routes staff requests straight to HR.",
-    image: aiAssistantImage,
+    label: "Artificial Intelligence",
+    title: "AI Assistant",
+    description: "Gives 200+ employees instant answers about company policies in Arabic and English.",
+    stack: ["TypeScript", "Next.js", "PostgreSQL (pgvector)", "Drizzle", "Gemini", "Groq"],
+    illustration: "assistant",
     results: [
-      { title: "Answers 200+ employees on policies, leave balances, and increment rules" },
-      { title: "Connected directly to company databases for real-time answers" },
-      { title: "Email-to-form workflow routes staff requests straight to HR" },
+      "Answers come only from approved HR and IT content, using RAG and vector search, which reduces inaccurate answers.",
+      "Unanswered questions are logged for an admin, whose reply becomes part of the knowledge base.",
+      "Keeps answering when an AI service fails, using keyword search and stored answers.",
     ],
   },
   {
-    company: "GTS",
-    title: "GTS Dashboard",
+    label: "Administration",
+    title: "Administration Dashboard",
     description:
-      "An internal operations platform managing vehicles, GOSI registrations, rentals, and utilities for a Saudi company — integrated with government services.",
-    link: "https://dashboard-sys-d.vercel.app/",
-    image: gtsImage,
+      "Brings company cars, housing, bills and health insurance into one place for the administration team.",
+    stack: ["React", "Node.js", "Express", "MongoDB"],
+    illustration: "operations",
     results: [
-      { title: "Full-stack system for vehicle tracking, GOSI, rentals, and utilities" },
-      { title: "Integrated with Saudi government services for real-time registration data" },
-      { title: "Role-based access and automated document expiry alerts" },
-      { title: "Excel bulk import/export and email-to-form automation" },
-    ],
-  },
-  {
-    company: "ShopEase",
-    title: "Shopper Ecommerce",
-    description:
-      "A full e-commerce experience with product browsing, cart management, and checkout flow built with React and Tailwind CSS.",
-    link: "https://shopper-ecommerce-two.vercel.app/",
-    image: shopperEcommerceImage,
-    results: [
-      { title: "Built with React and TailwindCSS" },
-      { title: "Used useContext for global state management" },
-      { title: "Implemented React Router for navigation" },
-    ],
-  },
-  {
-    company: "DataSync",
-    title: "Admin Dashboard",
-    description:
-      "A data management interface featuring interactive charts, analytics panels, and product/order administration powered by Syncfusion components.",
-    link: "https://dashboard-one-teal.vercel.app/",
-    image: adminDashboardImage,
-    results: [
-      { title: "Developed with React and Syncfusion" },
-      { title: "Used useContext for state management" },
-      { title: "Styled with TailwindCSS" },
-    ],
-  },
-  {
-    company: "CryptoWatch",
-    title: "Crypto Tracker",
-    description:
-      "A real-time cryptocurrency tracker with live price feeds, interactive market charts, and coin detail pages via public crypto APIs.",
-    link: "https://beautiful-muffin-45a42f.netlify.app/",
-    image: cryptoTrackerImage,
-    results: [
-      { title: "Built with React and MUI" },
-      { title: "Used useContext for state management" },
-      { title: "Implemented React Router for navigation" },
-    ],
-  },
-  {
-    company: "StreamFlix",
-    title: "Disney Clone",
-    description:
-      "A streaming platform UI clone with content browsing, Firebase authentication, and user watchlists modelled on the Disney+ experience.",
-    link: "https://effortless-melomakarona-828453.netlify.app/",
-    image: disneyCloneImage,
-    results: [
-      { title: "Built using React and Firebase" },
-      { title: "Implemented Redux Toolkit for state management" },
-      { title: "Used React Router for navigation" },
-    ],
-  },
-  {
-    company: "VidStream",
-    title: "YouTube Clone",
-    description:
-      "A video platform interface with RapidAPI-powered search, video playback, channel pages, and a fully responsive layout.",
-    link: "https://classy-griffin-bde964.netlify.app/",
-    image: youtubeCloneImage,
-    results: [
-      { title: "Built using React and RapidAPI" },
-      { title: "Implemented Axios for API calls" },
-      { title: "Styled with MUI" },
+      "Updates housing records from Excel, detecting arrivals, moves and departures while keeping full history.",
+      "Shows the real housing cost per bed and per person, including vacant homes.",
+      "Alerts the team daily by email and browser before renewal and payment deadlines.",
     ],
   },
 ];
@@ -169,9 +107,9 @@ export const ProjectsSection = () => {
     <section id="projects" className="pb-16 lg:py-24 section-anchor">
       <div className="container">
         <SectionHeader
-          eyebrow="Real-world Projects"
-          title="Featured Projects"
-          description="Production systems in daily use, a commercial SaaS I run, and the projects I built along the way."
+          eyebrow="Projects"
+          title="Products & Systems"
+          description="What each system does and the problem it solves."
         />
         <div className="flex flex-col mt-10 gap-10 md:mt-20 md:gap-14">
           {portfolioProjects.map((project) => (
@@ -186,17 +124,25 @@ export const ProjectsSection = () => {
                 <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12 lg:items-center">
                   <div className="relative lg:pr-0">
                     <div className="font-bold uppercase tracking-widest bg-gradient-to-r from-emerald-300 to-sky-400 text-transparent bg-clip-text text-sm">
-                      <span>{project.company}</span>
+                      <span>{project.label}</span>
                     </div>
                     <h3 className="font-serif text-2xl mt-2 md:mt-4 md:text-4xl">{project.title}</h3>
                     <p className="text-white/60 text-sm md:text-base mt-3 md:mt-4">{project.description}</p>
+                    <ul aria-label="Technologies" className="mt-5 flex flex-wrap gap-2">
+                      {project.stack.map((tech) => (
+                        <li key={tech} className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-white/70">
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                   <div className="relative mt-8 lg:mt-0">
-                    <Image
+                    {project.image && <Image
                       src={project.image}
-                      alt={project.title}
+                      alt="Daftaar home page in Arabic, with a sample sales and collections dashboard"
                       className="w-full h-auto rounded-xl border border-white/10 shadow-2xl shadow-black/40 pointer-events-none lg:rounded-r-none lg:border-r-0"
-                    />
+                    />}
+                    {project.illustration && <ProjectIllustration kind={project.illustration} />}
                   </div>
                 </div>
 
@@ -204,9 +150,9 @@ export const ProjectsSection = () => {
                   <hr className="border-t-2 border-white/10 mt-8 md:mt-10" />
                   <ul className="mt-6 grid gap-4 md:grid-cols-2 md:gap-x-10">
                     {project.results.map((result) => (
-                      <li key={result.title} className="flex gap-2 text-sm text-white/50 md:text-base">
+                      <li key={result} className="flex gap-2 text-sm text-white/70 md:text-base">
                         <CheckCircleIcon className="size-5 flex-shrink-0" />
-                        <span>{result.title}</span>
+                        <span>{result}</span>
                       </li>
                     ))}
                   </ul>
@@ -222,9 +168,9 @@ export const ProjectsSection = () => {
                       <ArrowUpRightIcon className="size-4 md:size-5 ml-2" />
                     </a>
                   ) : (
-                    <p className="border border-white/15 text-white/50 h-12 w-full rounded-xl font-medium text-sm flex items-center justify-center gap-2 mt-8 px-6 md:w-auto md:inline-flex text-center">
+                    <p className="border border-white/15 text-white/60 min-h-12 py-2 w-full rounded-xl font-medium text-sm flex items-center justify-center gap-2 mt-8 px-6 md:w-auto md:inline-flex text-center">
                       <span className="size-1.5 rounded-full bg-emerald-300 flex-shrink-0" aria-hidden="true" />
-                      Internal system — access is private
+                      Internal system
                     </p>
                   )}
                 </div>
